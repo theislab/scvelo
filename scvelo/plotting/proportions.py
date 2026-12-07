@@ -118,6 +118,9 @@ def proportions(
         data_cum = data.cumsum(axis=1)
 
         ax2 = pl.subplot(gspec[1])
+        # Use positions instead of the labels as y-coordinates, so that bars and
+        # text labels line up also for numeric (e.g. integer) category names
+        ypos = np.arange(len(labels))
         for i, (colname, color) in enumerate(zip(layers_keys, colors)):
             starts, widths = data_cum[:, i] - data[:, i], data[:, i]
             xpos = starts + widths / 2
@@ -127,9 +130,7 @@ def proportions(
                     curr_xpos = x
                 xpos[i] = curr_xpos
 
-            ax2.barh(
-                labels, widths, left=starts, height=0.9, label=colname, color=color
-            )
+            ax2.barh(ypos, widths, left=starts, height=0.9, label=colname, color=color)
 
             if add_labels_bar:
                 r, g, b, _ = color
@@ -152,6 +153,8 @@ def proportions(
             loc="lower left",
             fontsize=fontsize,
         )
+        ax2.set_yticks(ypos)
+        ax2.set_yticklabels(labels)
         ax2.invert_yaxis()
         ax2.set_xlim(0, np.nansum(data, axis=1).max())
         ax2.margins(0)
