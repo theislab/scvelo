@@ -221,6 +221,12 @@ class TestProdSum:
 
 # TODO: Extend test to generate sparse inputs as well
 class TestSum:
+    def test_sparse_sum(self):
+        a = csr_matrix([[1, 0, 2], [0, 4, 0]])
+        assert sum(a) == 7
+        assert_array_equal(sum(a, axis=0), [1, 4, 2])
+        assert_array_equal(sum(a, axis=1), [3, 4])
+
     @given(
         a=arrays(
             float,
