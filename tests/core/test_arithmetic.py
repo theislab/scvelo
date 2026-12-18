@@ -7,6 +7,7 @@ from hypothesis.extra.numpy import arrays
 import numpy as np
 from numpy import ndarray
 from numpy.testing import assert_almost_equal, assert_array_equal
+from scipy import sparse
 from scipy.sparse import csr_matrix, issparse
 
 from scvelo.core import clipped_log, invert, multiply, prod_sum, sum
@@ -226,6 +227,8 @@ class TestSum:
         assert sum(a) == 7
         assert_array_equal(sum(a, axis=0), [1, 4, 2])
         assert_array_equal(sum(a, axis=1), [3, 4])
+        if hasattr(sparse, "csr_array"):
+            assert_array_equal(sum(sparse.csr_array(a), axis=1), [3, 4])
 
     @given(
         a=arrays(
