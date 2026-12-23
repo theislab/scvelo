@@ -45,6 +45,9 @@ dependencies = [
     "loompy>=2.0.12",
     "umap-learn>=0.3.10",
     "numba>=0.41.0",
+    # Scanpy versions supporting Python <3.11 pass a reflected list to
+    # np.random.seed in numba-compiled code, which numba>=0.66 rejects.
+    "numba<0.66; python_version < '3.11'",
     "numpy>=1.17",
     "pandas>=1.1.1, !=1.4.0",
     "scipy>=1.4.1",
