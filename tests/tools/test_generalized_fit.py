@@ -7,12 +7,14 @@ from scvelo.tools.optimization import leastsq_generalized
 
 
 def test_generalized_fit_without_offsets():
-    x = np.array([[1., 2.], [2., 3.], [3., 5.]])
-    x2 = np.array([[1., 1.], [2., 2.], [4., 3.]])
+    x = np.array([[1.0, 2.0], [2.0, 3.0], [3.0, 5.0]])
+    x2 = np.array([[1.0, 1.0], [2.0, 2.0], [4.0, 3.0]])
     slopes = np.array([1.5, 0.75])
     for convert in (np.asarray, csr_matrix):
         with warnings.catch_warnings():
-            warnings.filterwarnings("error", message="Conversion of an array with ndim.*")
+            warnings.filterwarnings(
+                "error", message="Conversion of an array with ndim.*"
+            )
             first, second, gamma = leastsq_generalized(
                 convert(x), convert(x * slopes), x2, x2 * slopes
             )
