@@ -73,7 +73,9 @@ def multiply(
 
 
 def prod_sum(
-    a1: Union[ndarray, spmatrix], a2: Union[ndarray, spmatrix], axis: Optional[int] = None
+    a1: Union[ndarray, spmatrix],
+    a2: Union[ndarray, spmatrix],
+    axis: Optional[int] = None,
 ) -> ndarray:
     """Take sum of product of two arrays along given axis.
 
