@@ -52,7 +52,7 @@ def compute_velocity_on_grid(
         m, M = np.min(X_emb[:, dim_i]), np.max(X_emb[:, dim_i])
         m = m - 0.01 * np.abs(M - m)
         M = M + 0.01 * np.abs(M - m)
-        gr = np.linspace(m, M, int(50 * density))
+        gr = np.linspace(float(m), float(M), int(50 * density))
         grs.append(gr)
 
     meshes_tuple = np.meshgrid(*grs)
