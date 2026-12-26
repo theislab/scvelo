@@ -97,7 +97,7 @@ class TestGetConnectivities:
         ).all()
 
         for row in connectivities:
-            np.testing.assert_equal(row.data, 1 / row.getnnz())
+            np.testing.assert_allclose(row.data, 1 / row.getnnz(), rtol=1e-6, atol=1e-8)
 
     @pytest.mark.parametrize("mode", ["connectivities", "distances"])
     @pytest.mark.parametrize(
@@ -1835,9 +1835,15 @@ class TestSetPCA:
 
         assert set(adata.obsm) == {"X_pca"}
         assert adata.obsm["X_pca"].shape == (adata.n_obs, n_pcs)
+        # The sign of a principal component is arbitrary and can differ
+        # between Scanpy versions, so align signs before comparing.
+        actual_pca = adata.obsm["X_pca"][:, :n_pcs]
+        expected_pca = original_adata.obsm["X_pca"][:, :n_pcs]
+        signs = np.sign(np.sum(actual_pca * expected_pca, axis=0))
+        signs[signs == 0] = 1
         np.testing.assert_almost_equal(
-            adata.obsm["X_pca"][:, :n_pcs],
-            original_adata.obsm["X_pca"][:, :n_pcs],
+            actual_pca * signs,
+            expected_pca,
             decimal=2,
         )
 

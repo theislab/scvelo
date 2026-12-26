@@ -78,7 +78,7 @@ def dentategyrus(file_path: Optional[Union[str, Path]] = None, adjusted=True):
         url = f"{url_datadir}data/DentateGyrus/10X43_1.h5ad"
         adata = read(file_path, backup_url=url, sparse=True, cache=True)
     else:
-        url = "http://pklab.med.harvard.edu/velocyto/DG1/10X43_1.loom"
+        url = "https://pklab.med.harvard.edu/velocyto/DG1/10X43_1.loom"
         adata = read(file_path, backup_url=url, cleanup=True, sparse=True, cache=True)
         cleanup(adata, clean="all", keep={"spliced", "unspliced", "ambiguous"})
 
@@ -159,7 +159,7 @@ def forebrain(file_path: Union[str, Path] = "data/ForebrainGlut/hgForebrainGlut.
     -------
     Returns `adata` object
     """
-    url = "http://pklab.med.harvard.edu/velocyto/hgForebrainGlut/hgForebrainGlut.loom"
+    url = "https://pklab.med.harvard.edu/velocyto/hgForebrainGlut/hgForebrainGlut.loom"
     adata = read(file_path, backup_url=url, cleanup=True, sparse=True, cache=True)
     adata.var_names_make_unique()
     return adata
