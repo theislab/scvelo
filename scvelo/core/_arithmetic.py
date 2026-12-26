@@ -121,4 +121,7 @@ def sum(a: Union[ndarray, spmatrix], axis: Optional[int] = None) -> ndarray:
 
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        return a.sum(axis=axis).A1 if issparse(a) else a.sum(axis=axis)
+        result = a.sum(axis=axis)
+        return (
+            np.asarray(result).ravel() if issparse(a) and axis is not None else result
+        )
