@@ -73,7 +73,9 @@ def multiply(
 
 
 def prod_sum(
-    a1: Union[ndarray, spmatrix], a2: Union[ndarray, spmatrix], axis: Optional[int]
+    a1: Union[ndarray, spmatrix],
+    a2: Union[ndarray, spmatrix],
+    axis: Optional[int] = None,
 ) -> ndarray:
     """Take sum of product of two arrays along given axis.
 
@@ -92,8 +94,12 @@ def prod_sum(
     ndarray
         Sum of product of arrays along given axis.
     """
-    if issparse(a1):
-        return a1.multiply(a2).sum(axis=axis).A1
+    if issparse(a1) or issparse(a2):
+        product = a1.multiply(a2) if issparse(a1) else a2.multiply(a1)
+        result = product.sum(axis=axis)
+        return result if axis is None else np.asarray(result).ravel()
+    if axis is None:
+        return (a1 * a2).sum()
     elif axis == 0:
         return np.einsum("ij, ij -> j", a1, a2) if a1.ndim > 1 else (a1 * a2).sum()
     elif axis == 1:
